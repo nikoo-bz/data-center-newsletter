@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Center Weekly — Issue 1 — June 5, 2026</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f9f9f7;color:#1a1a18;line-height:1.6}
+  .page{max-width:680px;margin:2rem auto;background:#fff;border:1px solid #e0dfd8;border-radius:12px;padding:2.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .masthead{border-top:3px solid #1a1a18;border-bottom:3px solid #1a1a18;padding:1rem 0;margin-bottom:0.25rem}
+  .masthead-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+  .masthead-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,5vw,36px);font-weight:700;line-height:1;color:#1a1a18;letter-spacing:-0.02em}
+  .masthead-meta{text-align:right}
+  .masthead-issue{font-size:11px;color:#6b6b66;letter-spacing:0.08em;text-transform:uppercase}
+  .masthead-date{font-size:13px;color:#6b6b66;margin-top:2px}
+  .meta-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#6b6b66;border-bottom:1px solid #e8e7e0;padding:0.6rem 0 0.75rem;margin-bottom:1.5rem}
+  .toc{background:#f4f3ee;border-radius:10px;padding:0.875rem 1rem;margin-bottom:1.75rem}
+  .toc-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b66;margin-bottom:0.6rem}
+  .toc-list{display:flex;flex-wrap:wrap;gap:6px}
+  .toc-item{font-size:12px;padding:3px 10px;border-radius:20px;border:1px solid #c8c7c0;color:#1a1a18;text-decoration:none;background:#fff}
+  .toc-item:hover{background:#e8e7e0}
+  .lede{border-left:3px solid #1a1a18;padding:0.75rem 1rem;margin-bottom:2rem}
+  .lede-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b66;margin-bottom:0.4rem}
+  .lede-text{font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#1a1a18;line-height:1.65}
+  .section{margin-bottom:2rem;scroll-margin-top:1rem}
+  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;border-top:1px solid #e8e7e0;padding-top:0.75rem}
+  .section-tag{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px;border:1.5px solid transparent}
+  .tag-infra{background:#E1F5EE;color:#085041;border-color:#0F6E56}
+  .tag-deals{background:#E6F1FB;color:#0C447C;border-color:#185FA5}
+  .tag-power{background:#FAEEDA;color:#633806;border-color:#854F0B}
+  .tag-chips{background:#EEEDFE;color:#3C3489;border-color:#534AB7}
+  .tag-policy{background:#FAECE7;color:#712B13;border-color:#993C1D}
+  .tag-people{background:#FBEAF0;color:#72243E;border-color:#993556}
+  .tag-numbers{background:#F1EFE8;color:#444441;border-color:#5F5E5A}
+  .tag-deep{background:#E6F1FB;color:#0C447C;border-color:#185FA5}
+  .story-count{font-size:11px;color:#9b9b96;margin-left:auto}
+  .lead-story{background:#f4f3ee;border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.25rem;border:1px solid #e0dfd8}
+  .lead-badge{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6b66;margin-bottom:0.5rem}
+  .lead-hed{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:700;color:#1a1a18;line-height:1.35;margin-bottom:0.5rem}
+  .lead-hed a{color:#1a1a18;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c0bfb8}
+  .lead-hed a:hover{text-decoration-color:#1a1a18}
+  .lead-dek{font-size:13px;color:#4a4a46;line-height:1.65}
+  .lead-src{font-size:11px;color:#9b9b96;margin-top:0.4rem;font-style:italic}
+  .story{display:grid;grid-template-columns:3px 1fr;gap:0 12px;margin-bottom:1.25rem}
+  .story-bar{width:3px;border-radius:2px;margin-top:4px;min-height:16px}
+  .bar-infra{background:#0F6E56}
+  .bar-deals{background:#185FA5}
+  .bar-power{background:#854F0B}
+  .bar-chips{background:#534AB7}
+  .bar-policy{background:#993C1D}
+  .bar-people{background:#993556}
+  .bar-deep{background:#185FA5}
+  .story-hed{font-size:14px;font-weight:600;color:#1a1a18;line-height:1.4;margin-bottom:0.3rem}
+  .story-hed a{color:#1a1a18;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c0bfb8}
+  .story-hed a:hover{text-decoration-color:#1a1a18}
+  .story-dek{font-size:13px;color:#4a4a46;line-height:1.65}
+  .story-src{font-size:11px;color:#9b9b96;margin-top:0.25rem;font-style:italic}
+  .numbers-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+  .num-card{background:#f4f3ee;border-radius:8px;padding:0.75rem;border:1px solid #e0dfd8}
+  .num-big{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;color:#1a1a18;line-height:1}
+  .num-label{font-size:11px;color:#4a4a46;margin-top:0.35rem;line-height:1.4}
+  .deep-divider{background:#f4f3ee;border-radius:8px;padding:0.6rem 1rem;margin:1.5rem 0;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6b6b66}
+  .footer{font-size:11px;color:#9b9b96;padding-top:1rem;border-top:1px solid #e8e7e0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:1rem}
+  @media(max-width:600px){.page{margin:0;border-radius:0;padding:1.25rem}.numbers-row{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="page" role="main">
+<h2 class="sr-only">Data Center Weekly newsletter, Issue 1, June 5 2026 — combining headline scrapes and deep article analysis</h2>
+
+<div class="masthead">
+  <div class="masthead-top">
+    <div class="masthead-title">Data Center Weekly</div>
+    <div class="masthead-meta">
+      <div class="masthead-issue">Issue No. 1</div>
+      <div class="masthead-date">June 5, 2026</div>
+    </div>
+  </div>
+</div>
+
+<div class="meta-bar">
+  <span>&#128337; 8 min read &middot; 7 sections &middot; 31 stories</span>
+  <span style="font-style:italic">Sources: DCD &middot; DC Knowledge (headlines + deep articles) &middot; DC Magazine &middot; Bisnow</span>
+</div>
+
+<nav aria-label="Jump to section">
+  <div class="toc">
+    <div class="toc-label">In this issue</div>
+    <div class="toc-list">
+      <a class="toc-item" href="#infra">Infrastructure</a>
+      <a class="toc-item" href="#deals">Deals &amp; Funding</a>
+      <a class="toc-item" href="#power">Power &amp; Energy</a>
+      <a class="toc-item" href="#chips">Chips &amp; Hardware</a>
+      <a class="toc-item" href="#policy">Policy</a>
+      <a class="toc-item" href="#people">People Moves</a>
+      <a class="toc-item" href="#numbers">Numbers</a>
+      <a class="toc-item" href="#deep">Deep Reads</a>
+    </div>
+  </div>
+</nav>
+
+<div class="lede" role="note" aria-label="Editor's note">
+  <div class="lede-label">This week</div>
+  <div class="lede-text">Capital is flowing at a scale that would have seemed fictional three years ago — a $21bn India deal, a $12bn UAE proposal, 6GW across four continents. Meanwhile the US is reconsidering coal to keep AI data centers powered, California just banned new builds by ballot, and a new generation of chips is making GPU-only systems look obsolete. The industry is accelerating and hitting walls simultaneously.</div>
+</div>
+
+<section class="section" id="infra" aria-labelledby="infra-heading">
+  <div class="section-header">
+    <span class="section-tag tag-infra" id="infra-heading">Infrastructure &amp; Capacity</span>
+    <span class="story-count">5 stories</span>
+  </div>
+  <article class="lead-story" aria-label="Lead story">
+    <div class="lead-badge">Lead story</div>
+    <div class="lead-hed"><a href="https://www.datacenterdynamics.com/en/news/damac-digital-plans-6gw-data-center-expansion-across-four-continents/" target="_blank" rel="noopener">Damac Digital targets 6GW across four continents</a></div>
+    <div class="lead-dek">Dubai-based Damac Digital is pursuing a 6 gigawatt buildout spanning Europe, Asia, the Americas, and the Middle East — a scope rivaling the largest hyperscalers. Sovereign and non-hyperscaler capital is now competing at AWS and Microsoft scale.</div>
+    <div class="lead-src">Data Center Dynamics</div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-infra"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/data-center-construction/new-data-center-developments-june-2026" target="_blank" rel="noopener">Texas overtakes Northern Virginia as world's top primary data center market</a></div>
+      <div class="story-dek">Texas dominated May headlines with AI infrastructure growth, grid challenges, and strategic partnerships. CloudBurst broke ground on a 1.2GW campus in Central Texas, and Nvidia partnered with IREN to deploy up to 5GW of AI infrastructure with Sweetwater as the flagship site.</div>
+      <div class="story-src">Data Center Knowledge (deep article)</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-infra"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterdynamics.com/en/news/amazon-plans-nine-building-data-center-campus-in-wheatfield-indiana/" target="_blank" rel="noopener">Amazon plans nine-building campus in Wheatfield, Indiana</a></div>
+      <div class="story-dek">Amazon deepens its Midwest push, adding hyperscaler pressure on non-coastal power grids already strained by AI demand.</div>
+      <div class="story-src">Data Center Dynamics</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-infra"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterdynamics.com/en/news/atnorth-plans-350mw-data-center-campus-in-norway/" target="_blank" rel="noopener">atNorth plans 350MW campus in Norway</a></div>
+      <div class="story-dek">Nordic operator atNorth expands with a renewable-powered 350MW campus, cementing Scandinavia's lead as a sustainability-first data center destination.</div>
+      <div class="story-src">Data Center Dynamics</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-infra"></div>
+    <div>
+      <div class="story-hed"><a href="https://datacenterknowledge.com/build-design/data-centers-become-largest-segment-of-us-office-construction" target="_blank" rel="noopener">Data centers overtake offices as largest US construction segment</a></div>
+      <div class="story-dek">A structural shift: data centers have surpassed traditional office buildings in US commercial construction spend, reflecting sustained AI-driven investment rewriting the built environment.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="deals" aria-labelledby="deals-heading">
+  <div class="section-header">
+    <span class="section-tag tag-deals" id="deals-heading">Deals &amp; Funding</span>
+    <span class="story-count">7 stories</span>
+  </div>
+  <article class="lead-story" aria-label="Lead story">
+    <div class="lead-badge">Lead story</div>
+    <div class="lead-hed"><a href="https://www.datacenterdynamics.com/en/news/government-of-maharashtra-india-signs-loi-with-airtrunk-for-21bn-data-center-deal/" target="_blank" rel="noopener">Maharashtra signs $21bn LoI with AirTrunk — India's biggest data center deal ever</a></div>
+    <div class="lead-dek">The Indian state and Blackstone-owned AirTrunk signed a $21 billion letter of intent — one of the largest single-country commitments in industry history. India is now a primary battleground for global digital infrastructure capital, with multiple operators racing to lock in sovereign deals. Deep articles from DC Knowledge confirm the February wave of Asian deals set the stage: Digital Edge committed $4.5bn for 500MW in Indonesia, and Thailand approved $3.1bn in new projects.</div>
+    <div class="lead-src">Data Center Dynamics + Data Center Knowledge (deep article)</div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deals"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterdynamics.com/en/news/asprofin-bank-unveils-12bn-proposal-for-data-centers-in-uae/" target="_blank" rel="noopener">Asprofin Bank unveils $12bn UAE data center proposal</a></div>
+      <div class="story-dek">Gulf financial institutions are moving into digital infrastructure as a core asset class — the clearest sign yet that regional sovereign capital is targeting compute, not just real estate.</div>
+      <div class="story-src">Data Center Dynamics</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deals"></div>
+    <div>
+      <div class="story-hed"><a href="https://datacentremagazine.com/news/ardian-and-verne-plan-500mw-ai-data-centre-hub-in-5bn-deal/" target="_blank" rel="noopener">Ardian &amp; Verne: &euro;5bn, 500MW AI hub in France</a></div>
+      <div class="story-dek">A &euro;5 billion, 500MW campus in &Icirc;le-de-France targeting AI, HPC, and European sovereign cloud — positioning France as the EU's preferred AI infrastructure home. SoftBank is also betting big with plans to invest up to &euro;75bn across 5GW of French capacity.</div>
+      <div class="story-src">Data Centre Magazine + Data Center Knowledge (deep article)</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deals"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/infrastructure/blackstone-google-launch-5b-tpu-infrastructure-venture" target="_blank" rel="noopener">Blackstone &amp; Google launch $5bn TPU infrastructure venture</a></div>
+      <div class="story-dek">A landmark partnership showing how private capital is becoming intertwined with the future of AI compute. As hyperscalers seek more control over their stacks, financing models like this could define the next wave of buildouts.</div>
+      <div class="story-src">Data Center Knowledge (deep article)</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deals"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.bisnow.com/national/news/data-center/nextera-dominion-to-merge-to-create-ai-feeding-powerhouse-134621" target="_blank" rel="noopener">NextEra and Dominion to merge &mdash; 100GW combined demand pipeline</a></div>
+      <div class="story-dek">NextEra and Dominion announced plans to merge, combining utilities with a prospective demand pipeline north of 100 gigawatts. The deal is a direct response to AI load growth that has outrun standalone utility planning &mdash; and a signal of consolidation among the utilities best positioned to feed AI buildouts.</div>
+      <div class="story-src">Bisnow</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deals"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.bisnow.com/national/news/data-center/blackstones-data-center-reit-raises-175b-in-debut-as-share-prices-fall-134583" target="_blank" rel="noopener">Blackstone's data center REIT hits $1.75bn at debut despite share drop</a></div>
+      <div class="story-dek">The IPO landed at its initial target as shares slipped on opening &mdash; but CBRE reports institutional investors plan to lift data center allocations in 2026, an early read on whether public markets will absorb the next wave of digital infra paper.</div>
+      <div class="story-src">Bisnow</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deals"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.bisnow.com/austin-san-antonio/news/data-center/sustainable-developer-bringing-data-center-campus-to-temple-134759" target="_blank" rel="noopener">Rowan Digital lands $3bn for 300MW Austin-area campus</a></div>
+      <div class="story-dek">Colorado-based Rowan Digital Infrastructure secured $3 billion in debt financing for a 300MW campus in Temple, Texas &mdash; north of Austin and inside ERCOT's increasingly constrained power corridor. Mid-sized developers can still access mega-tranches when sites have a credible power story.</div>
+      <div class="story-src">Bisnow</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="power" aria-labelledby="power-heading">
+  <div class="section-header">
+    <span class="section-tag tag-power" id="power-heading">Power &amp; Energy</span>
+    <span class="story-count">5 stories</span>
+  </div>
+  <article class="lead-story" aria-label="Lead story">
+    <div class="lead-badge">Lead story</div>
+    <div class="lead-hed"><a href="https://www.datacenterdynamics.com/en/news/us-govt-planning-700m-funding-packing-to-support-coal-production-on-the-back-of-ai-power-demands/" target="_blank" rel="noopener">US government eyes $700m coal package — because of AI data centers</a></div>
+    <div class="lead-dek">The US is planning a $700 million funding package to revive coal production, citing AI data center demand as the driver. Deep reporting from DC Knowledge confirms just how bad the grid situation is: interconnection backlogs now stretch 36 to 48 months, operators say "if I wanted to build a new facility today, I can't get power," and electricity demand from data centers is expected to triple by 2035.</div>
+    <div class="lead-src">Data Center Dynamics + Data Center Knowledge (deep article)</div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-power"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/energy-power-supply/the-breaking-points-power-emerges-as-ai-s-defining-limit" target="_blank" rel="noopener">Power is now AI's defining limit — not chips</a></div>
+      <div class="story-dek">DC Knowledge's in-depth series confirms what operators already feel: power availability has overtaken chip supply as the dominant site-selection factor. Texas and Midwest states are capturing more than half of new US hyperscale capacity precisely because of power access. "Everyone I talk to says if I wanted to build a new facility today, I can't get power."</div>
+      <div class="story-src">Data Center Knowledge (deep article)</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-power"></div>
+    <div>
+      <div class="story-hed"><a href="https://datacenterknowledge.com/build-design/google-bets-on-virtual-power-plants-to-unlock-data-center-growth" target="_blank" rel="noopener">Google bets on virtual power plants</a></div>
+      <div class="story-dek">Google is piloting virtual power plant technology — aggregating distributed energy resources — as a scalable workaround to a grid that can't keep pace with data center growth.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-power"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/cooling/cooling-becomes-the-system-constraint-as-ai-reshapes-data-center-design" target="_blank" rel="noopener">Cooling is now the system — not just the support</a></div>
+      <div class="story-dek">As AI pushes rack densities toward megawatt-scale, cooling has become the primary design constraint. Hybrid air-liquid architectures are the near-term standard. Operators report liquid-cooled systems tolerate only seconds of disruption vs minutes for air — completely changing the risk model.</div>
+      <div class="story-src">Data Center Knowledge (deep article)</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-power"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.bisnow.com/national/news/data-center-power/battery-storage-in-data-centers-mpienergy-studiob-134146" target="_blank" rel="noopener">Battery storage moves from afterthought to risk-management decision</a></div>
+      <div class="story-dek">Storage is becoming the most critical piece of the data center power puzzle as on-site generation creates more transition moments between sources, MPI Energy's CTO argues. Choice of chemistry — VRLA vs lithium iron phosphate — and integration are increasingly underwriting inputs, not budget afterthoughts.</div>
+      <div class="story-src">Bisnow (sponsored — MPI Energy / Studio B)</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="chips" aria-labelledby="chips-heading">
+  <div class="section-header">
+    <span class="section-tag tag-chips" id="chips-heading">Chips &amp; Hardware</span>
+    <span class="story-count">4 stories</span>
+  </div>
+  <article class="lead-story" aria-label="Lead story">
+    <div class="lead-badge">Lead story</div>
+    <div class="lead-hed"><a href="https://www.datacenterknowledge.com/data-center-chips/intel-sambanova-bet-on-split-inference-as-agentic-ai-strains-gpus" target="_blank" rel="noopener">Intel &amp; SambaNova bet on split inference as agentic AI breaks GPU-only systems</a></div>
+    <div class="lead-dek">A new three-tier inference architecture splits workloads across GPUs (prefill), SambaNova RDUs (decode), and Intel Xeon 6 CPUs (orchestration). The pitch: GPU-only systems are inefficient for agentic AI, which requires coordination, tool use, and real-time decision-making. "Agentic AI is moving into production — and the winning pattern is GPUs to start the job, Intel Xeon 6 to run it, and SambaNova RDUs to finish it fast." Available H2 2026.</div>
+    <div class="lead-src">Data Center Knowledge (deep article)</div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-chips"></div>
+    <div>
+      <div class="story-hed"><a href="https://datacenterknowledge.com/build-design/siemens-nvidia-unveil-100-mw-ai-factory-architecture" target="_blank" rel="noopener">Siemens &amp; NVIDIA unveil 100MW AI factory blueprint</a></div>
+      <div class="story-dek">A joint 100MW AI factory reference architecture standardizes how large AI clusters are designed, cooled, and powered at utility scale — accelerating deployment timelines for hyperscalers and neoclouds.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-chips"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterdynamics.com/en/news/microsoft-launches-vms-based-on-cobalt-200-chip-in-preview-maia-200-already-in-production/" target="_blank" rel="noopener">Microsoft's Cobalt 200 VMs go live; Maia 200 in production</a></div>
+      <div class="story-dek">Microsoft moves its custom Cobalt 200 ARM chip into VM preview while confirming Maia 200 AI accelerators are in production — systematically reducing dependence on third-party silicon. DC Knowledge deep articles confirm Microsoft's microfluidic cooling embedded in chips cuts GPU temps by 65%, reshaping data center design.</div>
+      <div class="story-src">Data Center Dynamics + Data Center Knowledge (deep article)</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-chips"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/data-center-hardware/data-center-hardware-highlights-june-2026" target="_blank" rel="noopener">GPU rental markets show first signs of pricing compression</a></div>
+      <div class="story-dek">After years of scarcity, GPU rental pricing is easing in some segments as new AI capacity arrives — an early signal that supply may be inching toward demand. Meanwhile vendors are shifting from silicon to full-stack services and platform control.</div>
+      <div class="story-src">Data Center Knowledge (deep article)</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="policy" aria-labelledby="policy-heading">
+  <div class="section-header">
+    <span class="section-tag tag-policy" id="policy-heading">Policy &amp; Regulation</span>
+    <span class="story-count">7 stories</span>
+  </div>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://datacenterknowledge.com/build-design/california-city-approves-first-voter-enacted-data-center-ban" target="_blank" rel="noopener">Monterey Park passes America's first voter-enacted data center ban</a></div>
+      <div class="story-dek">Residents voted to ban new data centers, blocking a 247,000 sq ft facility. The first ballot-measure ban in the US may become a template for communities that can't win zoning fights but can win elections. Bisnow reports the ban cleared with roughly 86% of the vote. Oklahoma has also passed a law requiring large AI data center projects to cover their own infrastructure costs.</div>
+      <div class="story-src">Data Center Knowledge (deep article) + Bisnow</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterdynamics.com/en/news/plans-for-10000-acre-data-center-scrapped-in-socorro-new-mexico/" target="_blank" rel="noopener">10,000-acre New Mexico project scrapped</a></div>
+      <div class="story-dek">A sweeping 10,000-acre data center proposal in Socorro has been abandoned — a casualty of permitting complexity, water scarcity, and power access challenges that are increasingly killing large greenfield bets.</div>
+      <div class="story-src">Data Center Dynamics</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://datacentremagazine.com/news/how-war-is-damaging-the-middle-easts-data-centre-ambitions" target="_blank" rel="noopener">Middle East data center ambitions tested by conflict</a></div>
+      <div class="story-dek">Drone strikes and investor uncertainty tied to the Iran conflict are straining Gulf states' AI plans. DC Knowledge's deep reporting adds that the conflict is also threatening PCB supply chains — disrupting manufacturing of AI servers, networking hardware, and power infrastructure well beyond GPUs.</div>
+      <div class="story-src">Data Centre Magazine + Data Center Knowledge (deep article)</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.bisnow.com/houston/news/data-center-power/ercot-approves-rules-for-data-center-developers-power-demand-134877" target="_blank" rel="noopener">Texas ERCOT rules could put billions of data center projects at risk</a></div>
+      <div class="story-dek">ERCOT's board approved two rule packages that would impose nonrefundable fees, site-control proofs, and grid "ride-through" requirements on large loads — with data centers and crypto miners forced offline if non-compliant. Industry says redesigning to comply would cost billions and take years. PUC review pending; only ~100GW of projects sit in the favored "Batch Zero."</div>
+      <div class="story-src">Bisnow</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.bisnow.com/national/news/data-center-community-relations/data-center-dollars-poised-to-impact-local-elections-where-development-decisions-made-134874" target="_blank" rel="noopener">Data center lobbying muscle shifts to statehouses and city halls</a></div>
+      <div class="story-dek">Big Tech is redirecting political spend to the venues where data center projects actually live or die — state legislatures and local councils. Watchdog groups warn the shift could reshape down-ballot elections in Texas, Virginia, and elsewhere as community fights intensify.</div>
+      <div class="story-src">Bisnow</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.bisnow.com/washington-dc/news/data-center/landowners-urge-virginia-high-court-to-pass-on-digital-gateway-fight-134716" target="_blank" rel="noopener">Landowners ask Virginia Supreme Court to skip Digital Gateway appeal</a></div>
+      <div class="story-dek">Opponents of the 2,100-acre PW Digital Gateway rezoning urged Virginia's top court to decline review — which would lock in a lower-court setback for the Blackstone- and QTS-backed plan to build one of the world's largest data center clusters.</div>
+      <div class="story-src">Bisnow</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.bisnow.com/washington-dc/news/data-center/compass-datacenters-ceo-on-walking-away-from-well-go-to-another-spot-134570" target="_blank" rel="noopener">Compass walks away from Prince William: 'We'll go to another spot'</a></div>
+      <div class="story-dek">Compass Datacenters CEO Chris Crosby confirmed the developer is leaving Prince William County after declining to appeal a judge's ruling against its 12M SF project. Litigation and zoning risk are actively rerouting capital out of legacy data center alleys.</div>
+      <div class="story-src">Bisnow</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="numbers" aria-labelledby="numbers-heading">
+  <div class="section-header">
+    <span class="section-tag tag-numbers" id="numbers-heading">Numbers of the week</span>
+  </div>
+  <div class="numbers-row" role="list">
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="21 billion dollars">$21bn</div><div class="num-label">Maharashtra-AirTrunk LoI, India's largest data center deal</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="6 gigawatts">6GW</div><div class="num-label">Damac Digital's planned global expansion</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="700 million dollars">$700m</div><div class="num-label">US coal funding driven by AI power demand</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="580 billion dollars">$580bn</div><div class="num-label">Global data center investment in 2025 (IEA), surpassing global oil supply spending</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="3x">3x</div><div class="num-label">Data center electricity consumption expected to triple by 2035</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="36 to 48 months">36-48mo</div><div class="num-label">Typical wait from power commitment to delivery in constrained markets</div></div>
+  </div>
+</section>
+
+<section class="section" id="people" aria-labelledby="people-heading">
+  <div class="section-header">
+    <span class="section-tag tag-people" id="people-heading">People moves</span>
+    <span class="story-count">3 stories</span>
+  </div>
+  <article class="story">
+    <div class="story-bar bar-people"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.bisnow.com/national/news/data-center-capital-markets/digitalbridge-hires-newmark-finance-pro-and-battery-maven-134906" target="_blank" rel="noopener">DigitalBridge hires Newmark exec and battery unicorn founder</a></div>
+      <div class="story-dek">Fresh off its $4bn SoftBank acquisition, DigitalBridge added Brent Mayo from Newmark as MD for data center investment management and Zenobē Energy founder Nicholas Beatty as operating partner for energy transition. The double hire signals the firm's next push is power-aware capital deployment — and continues a Newmark data center talent exodus that began last summer.</div>
+      <div class="story-src">Bisnow</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-people"></div>
+    <div>
+      <div class="story-hed"><a href="https://datacentremagazine.com/news/start-campus-names-rita-monteiro-as-head-of-sustainability" target="_blank" rel="noopener">Rita Monteiro joins Start Campus as Head of Sustainability</a></div>
+      <div class="story-dek">Start Campus appoints Rita Monteiro to lead sustainability — reflecting ESG's rising strategic weight as water and carbon scrutiny intensifies at campus-scale operators.</div>
+      <div class="story-src">Data Centre Magazine</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-people"></div>
+    <div>
+      <div class="story-hed"><a href="https://datacentremagazine.com/news/black-white-expands-team-amid-data-centre-design-demand" target="_blank" rel="noopener">Black &amp; White Engineering grows headcount 79%</a></div>
+      <div class="story-dek">The design consultancy's 79% team expansion underscores that specialist design talent — not just capital — is a binding constraint on the industry's build pace. Their analysis of 2026 trends confirms liquid cooling, extreme rack densities, and power innovation are now the defining engineering challenges.</div>
+      <div class="story-src">Data Centre Magazine + Data Center Knowledge (deep article)</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="deep" aria-labelledby="deep-heading">
+  <div class="section-header">
+    <span class="section-tag tag-deep" id="deep-heading">Deep reads this week</span>
+    <span class="story-count">from Daniela's full article scrapes</span>
+  </div>
+  <article class="story">
+    <div class="story-bar bar-deep"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/energy-power-supply/world-energy-outlook-2025-skyrocketing-data-center-demand-outpaces-grid" target="_blank" rel="noopener">IEA World Energy Outlook 2025: the full picture on data center energy</a></div>
+      <div class="story-dek">The IEA's annual report states the global AI race is driving record coal, gas, and nuclear consumption — exacerbating geopolitical tensions. Data center investment hit $580bn in 2025, surpassing global oil supply spending. Electricity consumption by data centers is expected to triple by 2035, with 85% of new growth concentrated in the US, China, and Europe.</div>
+      <div class="story-src">Data Center Knowledge (full article)</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deep"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/operations-and-management/2026-predictions-ai-sparks-data-center-power-revolution" target="_blank" rel="noopener">2026 predictions: 20+ industry leaders on what comes next</a></div>
+      <div class="story-dek">A sweeping roundup of expert predictions: data centers are shifting from passive energy consumers to grid stakeholders, "tokens per watt per dollar" is the new efficiency metric replacing PUE, and by mid-decade data centers will be co-investing in grid upgrades rather than just drawing from them. Worth bookmarking.</div>
+      <div class="story-src">Data Center Knowledge (full article)</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deep"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/data-center-construction/higher-loads-faster-builds-six-trends-defining-data-centers-in-2026" target="_blank" rel="noopener">6 trends defining data center design in 2026</a></div>
+      <div class="story-dek">Black &amp; White Engineering's global team lays out what's changing: liquid cooling is now standard (not experimental), rack densities above 100-200kW are common requests, industrial-scale delivery is replacing one-off builds, and sustainability is a central design discipline — not a footnote.</div>
+      <div class="story-src">Data Center Knowledge (full article)</div>
+    </div>
+  </article>
+</section>
+
+<footer class="footer" role="contentinfo">
+  <span>Data Center Weekly &middot; Issue 1 &middot; June 5, 2026</span>
+  <span>DCD &middot; DCK (headlines + deep articles by Daniela) &middot; DCM &middot; Bisnow</span>
+</footer>
+
+</div>
+</body>
+</html>

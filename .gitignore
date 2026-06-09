@@ -1,0 +1,25 @@
+# Scraped article cache (potentially copyrighted content + can be large)
+.claude/skills/newsletter/.cache/
+
+# Local config overrides (may contain custom paths)
+.claude/skills/newsletter/config.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS
+.DS_Store
+
+# Editor noise
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Anything that smells like a secret
+*.env
+.env.*
+*api_key*
+*secret*

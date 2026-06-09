@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Center Weekly — Issue 1 — June 9, 2026</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f9f9f7;color:#1a1a18;line-height:1.6}
+  .page{max-width:680px;margin:2rem auto;background:#fff;border:1px solid #e0dfd8;border-radius:12px;padding:2.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .masthead{border-top:3px solid #1a1a18;border-bottom:3px solid #1a1a18;padding:1rem 0;margin-bottom:0.25rem}
+  .masthead-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+  .masthead-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,5vw,36px);font-weight:700;line-height:1;color:#1a1a18;letter-spacing:-0.02em}
+  .masthead-meta{text-align:right}
+  .masthead-issue{font-size:11px;color:#6b6b66;letter-spacing:0.08em;text-transform:uppercase}
+  .masthead-date{font-size:13px;color:#6b6b66;margin-top:2px}
+  .meta-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#6b6b66;border-bottom:1px solid #e8e7e0;padding:0.6rem 0 0.75rem;margin-bottom:1.5rem}
+  .toc{background:#f4f3ee;border-radius:10px;padding:0.875rem 1rem;margin-bottom:1.75rem}
+  .toc-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b66;margin-bottom:0.6rem}
+  .toc-list{display:flex;flex-wrap:wrap;gap:6px}
+  .toc-item{font-size:12px;padding:3px 10px;border-radius:20px;border:1px solid #c8c7c0;color:#1a1a18;text-decoration:none;background:#fff}
+  .toc-item:hover{background:#e8e7e0}
+  .lede{border-left:3px solid #1a1a18;padding:0.75rem 1rem;margin-bottom:2rem}
+  .lede-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b66;margin-bottom:0.4rem}
+  .lede-text{font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#1a1a18;line-height:1.65}
+  .section{margin-bottom:2rem;scroll-margin-top:1rem}
+  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;border-top:1px solid #e8e7e0;padding-top:0.75rem}
+  .section-tag{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px;border:1.5px solid transparent}
+  .tag-infra{background:#E1F5EE;color:#085041;border-color:#0F6E56}
+  .tag-deals{background:#E6F1FB;color:#0C447C;border-color:#185FA5}
+  .tag-power{background:#FAEEDA;color:#633806;border-color:#854F0B}
+  .tag-chips{background:#EEEDFE;color:#3C3489;border-color:#534AB7}
+  .tag-policy{background:#FAECE7;color:#712B13;border-color:#993C1D}
+  .tag-people{background:#FBEAF0;color:#72243E;border-color:#993556}
+  .tag-numbers{background:#F1EFE8;color:#444441;border-color:#5F5E5A}
+  .tag-deep{background:#E6F1FB;color:#0C447C;border-color:#185FA5}
+  .story-count{font-size:11px;color:#9b9b96;margin-left:auto}
+  .lead-story{background:#f4f3ee;border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.25rem;border:1px solid #e0dfd8}
+  .lead-badge{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6b66;margin-bottom:0.5rem}
+  .lead-hed{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:700;color:#1a1a18;line-height:1.35;margin-bottom:0.5rem}
+  .lead-hed a{color:#1a1a18;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c0bfb8}
+  .lead-hed a:hover{text-decoration-color:#1a1a18}
+  .lead-dek{font-size:13px;color:#4a4a46;line-height:1.65}
+  .lead-src{font-size:11px;color:#9b9b96;margin-top:0.4rem;font-style:italic}
+  .story{display:grid;grid-template-columns:3px 1fr;gap:0 12px;margin-bottom:1.25rem}
+  .story-bar{width:3px;border-radius:2px;margin-top:4px;min-height:16px}
+  .bar-infra{background:#0F6E56}
+  .bar-deals{background:#185FA5}
+  .bar-power{background:#854F0B}
+  .bar-chips{background:#534AB7}
+  .bar-policy{background:#993C1D}
+  .bar-people{background:#993556}
+  .bar-deep{background:#185FA5}
+  .story-hed{font-size:14px;font-weight:600;color:#1a1a18;line-height:1.4;margin-bottom:0.3rem}
+  .story-hed a{color:#1a1a18;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c0bfb8}
+  .story-hed a:hover{text-decoration-color:#1a1a18}
+  .story-dek{font-size:13px;color:#4a4a46;line-height:1.65}
+  .story-src{font-size:11px;color:#9b9b96;margin-top:0.25rem;font-style:italic}
+  .numbers-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+  .num-card{background:#f4f3ee;border-radius:8px;padding:0.75rem;border:1px solid #e0dfd8}
+  .num-big{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;color:#1a1a18;line-height:1}
+  .num-label{font-size:11px;color:#4a4a46;margin-top:0.35rem;line-height:1.4}
+  .deep-divider{background:#f4f3ee;border-radius:8px;padding:0.6rem 1rem;margin:1.5rem 0;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6b6b66}
+  .footer{font-size:11px;color:#9b9b96;padding-top:1rem;border-top:1px solid #e8e7e0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:1rem}
+  @media(max-width:600px){.page{margin:0;border-radius:0;padding:1.25rem}.numbers-row{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="page" role="main">
+<h2 class="sr-only">Data Center Weekly newsletter, Issue 1, June 9, 2026</h2>
+
+<div class="masthead">
+  <div class="masthead-top">
+    <div class="masthead-title">Data Center Weekly</div>
+    <div class="masthead-meta">
+      <div class="masthead-issue">Issue No. 1</div>
+      <div class="masthead-date">June 9, 2026</div>
+    </div>
+  </div>
+</div>
+
+<div class="meta-bar">
+  <span>&#128337; 9 min read &middot; 8 sections &middot; 33 stories</span>
+  <span style="font-style:italic">Sources: DCK · Tom&#x27;s Hardware · The Register · Light Reading · Bisnow</span>
+</div>
+
+<nav aria-label="Jump to section">
+  <div class="toc">
+    <div class="toc-label">In this issue</div>
+    <div class="toc-list">
+      <a class="toc-item" href="#infra">Infrastructure &amp; Capacity</a>
+      <a class="toc-item" href="#deals">Deals &amp; Funding</a>
+      <a class="toc-item" href="#power">Power &amp; Energy</a>
+      <a class="toc-item" href="#chips">Chips &amp; Hardware</a>
+      <a class="toc-item" href="#policy">Policy &amp; Regulation</a>
+      <a class="toc-item" href="#numbers">Numbers of the week</a>
+      <a class="toc-item" href="#people">People moves</a>
+      <a class="toc-item" href="#deep">Deep reads this week</a>
+    </div>
+  </div>
+</nav>
+
+<div class="lede" role="note" aria-label="Editor's note">
+  <div class="lede-label">This week</div>
+  <div class="lede-text">Data center construction has overtaken US office construction at a $50.7bn annualized pace — and the local backlash is overtaking it just as fast. Charlotte joined New York and Monterey Park this week in slamming the brakes; meanwhile Google bet on virtual power plants and a Texas &#x27;power-first&#x27; campus, ASML hit a record $674bn market cap, and two-thirds of new US AI campuses are still going up in drought zones. Power, water, and politics are all binding constraints now.</div>
+</div>
+
+<section class="section" id="infra" aria-labelledby="infra-heading">
+  <div class="section-header">
+    <span class="section-tag tag-infra" id="infra-heading">Infrastructure &amp; Capacity</span>
+    <span class="story-count">7 stories</span>
+  </div>
+  <article class="lead-story" aria-label="Lead story">
+    <div class="lead-badge">Lead story</div>
+    <div class="lead-hed"><a href="https://www.datacenterknowledge.com/build-design/data-centers-become-largest-segment-of-us-office-construction" target="_blank" rel="noopener">Data center construction overtakes US office construction</a></div>
+    <div class="lead-dek">Census Bureau data put April&#x27;s annualized data center construction at $50.7 billion — surpassing general office construction for the first time. A new Census category alone reveals how AI buildouts are rewriting the US built environment.</div>
+    <div class="lead-src">Data Center Knowledge</div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-infra"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.tomshardware.com/tech-industry/big-tech/spacex-unveils-11-million-square-foot-gigasat-factory-a-new-manufacturing-facility-for-space-based-data-centers-aims-for-1-gw-year-of-space-ai-compute-by-late-2027-from-its-satellites" target="_blank" rel="noopener">SpaceX unveils 11M SF Gigasat factory for orbital data centers</a></div>
+      <div class="story-dek">SpaceX detailed an 11-million-square-foot factory dedicated to space-based data center hardware, targeting 1 GW per year of orbital AI compute by late 2027. Space-based data centers go from concept art to supply-chain reality.</div>
+      <div class="story-src">Tom&#x27;s Hardware</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-infra"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.tomshardware.com/tech-industry/spacex-details-its-ai1-compute-satellite" target="_blank" rel="noopener">SpaceX&#x27;s AI1 orbital data center spans wider than a Boeing 747</a></div>
+      <div class="story-dek">The first-generation AI1 satellite carries a 120 kW compute payload (peaking at 150 kW) and an interchangeable chip module. SpaceX is positioning orbital compute as a primary architecture, not a science project.</div>
+      <div class="story-src">Tom&#x27;s Hardware</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-infra"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.tomshardware.com/tech-industry/most-new-us-ai-data-centers-are-going-up-on-drought-land" target="_blank" rel="noopener">Two-thirds of planned US AI data centers sit in drought zones</a></div>
+      <div class="story-dek">Of 809 planned US AI data center projects, roughly two-thirds are slated for areas already facing water shortages. As cooling water demand scales with rack density, siting decisions are becoming an environmental liability that will accelerate the local-bans trend.</div>
+      <div class="story-src">Tom&#x27;s Hardware</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-infra"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/infrastructure/oqc-jpmorganchase-and-amd-launch-london-quantum-ai-research-platform" target="_blank" rel="noopener">JPMorgan anchors AMD–OQC quantum AI data center in London</a></div>
+      <div class="story-dek">OQC and AMD are building a London quantum-AI platform with JPMorgan Chase as the first dedicated user — a shift from remote-access demos to enterprise-grade quantum AI workflows. Quantum capacity is finally being underwritten by a financial buyer, not just a research grant.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-infra"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/build-design/data-center-developers-bring-biodiversity-to-life-in-site-selection" target="_blank" rel="noopener">Developers add biodiversity metrics to data center site selection</a></div>
+      <div class="story-dek">Operators are now scoring sites on biodiversity as AI campuses face mounting scrutiny over land use and environmental impact. Vantage&#x27;s proposed Lighthouse Campus in Port Washington, Wisconsin, is the latest project to use biodiversity as a permitting argument.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-infra"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/data-center-construction/new-data-center-developments-june-2026" target="_blank" rel="noopener">Prime breaks ground on SMF02; DCK&#x27;s June development roundup</a></div>
+      <div class="story-dek">DCK&#x27;s monthly developments brief catalogs the past month&#x27;s groundbreakings, led by Prime Data Centers&#x27; second Sacramento facility (SMF02). The roundup functions as a leading indicator of where capacity will hit the grid in 18–24 months.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="deals" aria-labelledby="deals-heading">
+  <div class="section-header">
+    <span class="section-tag tag-deals" id="deals-heading">Deals &amp; Funding</span>
+    <span class="story-count">4 stories</span>
+  </div>
+  <article class="lead-story" aria-label="Lead story">
+    <div class="lead-badge">Lead story</div>
+    <div class="lead-hed"><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/google-signs-usd920m-monthly-compute-deal-with-spacex-companys-projected-annual-data-center-revenue-to-exceed-its-combined-proceeds-from-starlink-launch-services-and-ai-in-2025" target="_blank" rel="noopener">Google signs $920M-per-month compute deal with SpaceX</a></div>
+    <div class="lead-dek">Google&#x27;s monthly compute payments to SpaceX project to exceed SpaceX&#x27;s combined 2025 revenue from Starlink, launch services, and AI. SpaceX&#x27;s new data center revenue line will outsize Starlink — and a hyperscaler is now its largest single customer.</div>
+    <div class="lead-src">Tom&#x27;s Hardware</div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deals"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.lightreading.com/data-centers/lg-uplus-bets-big-on-ai-data-centers-with-3-26b-target" target="_blank" rel="noopener">LG Uplus places 200MW Paju campus at center of $3.26bn AI bet</a></div>
+      <div class="story-dek">LG Uplus is anchoring its AIDC strategy on the upcoming 200 MW Paju AI Data Center with a $3.26 billion target for inference-driven workloads. Korean telco capex is increasingly indistinguishable from hyperscaler capex.</div>
+      <div class="story-src">Light Reading</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deals"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.lightreading.com/data-centers/amazon-and-corning-strike-multi-billion-dollar-fiber-agreement" target="_blank" rel="noopener">Amazon and Corning ink multi-billion-dollar US fiber deal</a></div>
+      <div class="story-dek">Amazon and Corning signed a multi-billion-dollar agreement to expand US-based fiber-optic manufacturing, creating 1,000 jobs in North Carolina. Hyperscalers are locking up domestic supply for the connective tissue between AI campuses.</div>
+      <div class="story-src">Light Reading</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deals"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.lightreading.com/finance/ciena-poised-for-more-growth-as-ai-network-spending-shows-no-signs-of-stopping" target="_blank" rel="noopener">Ciena says AI network spending shows no sign of slowing</a></div>
+      <div class="story-dek">Ciena posted another quarter of revenue and earnings growth; CSO David Rothenstein told Light Reading the boom isn&#x27;t ending soon, with agentic AI likely to amplify current trends. Optical/network gear is now AI&#x27;s second supply constraint after silicon.</div>
+      <div class="story-src">Light Reading</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="power" aria-labelledby="power-heading">
+  <div class="section-header">
+    <span class="section-tag tag-power" id="power-heading">Power &amp; Energy</span>
+    <span class="story-count">7 stories</span>
+  </div>
+  <article class="lead-story" aria-label="Lead story">
+    <div class="lead-badge">Lead story</div>
+    <div class="lead-hed"><a href="https://www.datacenterknowledge.com/energy-power-supply/the-ai-demand-dilemma-utilities-confront-speculative-growth" target="_blank" rel="noopener">Utilities confront speculative AI demand as planning frameworks buckle</a></div>
+    <div class="lead-dek">AI-driven data center growth is forcing utilities and regulators to rethink how the grid is planned, financed, and protected from speculative interconnect requests. DCK&#x27;s 9-minute analysis frames this week&#x27;s power-market interventions — from ERCOT to PJM — as a structural reset, not a cyclical bump.</div>
+    <div class="lead-src">Data Center Knowledge</div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-power"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/energy-power-supply/google-bets-on-a-power-first-model-for-ai-data-centers" target="_blank" rel="noopener">Google&#x27;s Texas campus debuts a &#x27;power-first&#x27; AI data center model</a></div>
+      <div class="story-dek">Following its 2025 Intersect acquisition, Google is pairing a Texas data center with 1 GW of co-located generation — buying scarce electrons rather than waiting for the grid. The &#x27;power-first&#x27; design swaps the old order of site selection.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-power"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/energy-power-supply/pjm-monitor-ai-data-center-growth-reshaping-power-markets" target="_blank" rel="noopener">PJM monitor warns AI load is breaking power-market assumptions</a></div>
+      <div class="story-dek">AI-driven load growth is colliding with queue delays, supply shortages, and outdated planning assumptions, PJM&#x27;s market monitor and Pennsylvania regulators said. Tight supply-demand balance is producing price signals that used to belong to extreme weather, not baseline operations.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-power"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/build-design/google-bets-on-virtual-power-plants-to-unlock-data-center-growth" target="_blank" rel="noopener">Google + Voltus take 100MW of virtual power plant capacity in PJM</a></div>
+      <div class="story-dek">Google and Voltus launched a 100 MW VPP deal in PJM, testing whether hyperscalers can secure power by aggregating distributed resources rather than waiting for new generation. If it works, VPPs become a serious alternative to PPAs.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-power"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/sustainability/replacing-diesel-in-ai-scale-data-centers-gas-engines-turbines-and-steam" target="_blank" rel="noopener">Gas engines and turbines start replacing diesel in AI backups</a></div>
+      <div class="story-dek">Natural gas reciprocating engines and gas turbines are taking share from diesel for both backup and primary power as EPA Tier 4 standards make new diesel deployments harder to permit. The shift is cleaner, faster to deploy, and grid-support capable.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-power"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.theregister.com/science/2026/06/05/trump-pumps-federal-funds-into-coal-plants-in-the-name-of-energy-security/5251734" target="_blank" rel="noopener">Trump invokes Defense Production Act for $500M coal package</a></div>
+      <div class="story-dek">The Trump administration authorized up to $500 million via the Defense Production Act to keep 13 coal-fired plants going and build a California coal export terminal, citing energy security. DoE separately announced criticality on one of its advanced nuclear projects ahead of a July 4 deadline.</div>
+      <div class="story-src">The Register</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-power"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/supply-chain/fuel-to-power-what-rising-costs-mean-for-data-centers" target="_blank" rel="noopener">Rising fuel prices reset backup-power economics</a></div>
+      <div class="story-dek">Higher diesel and gas prices have pushed up the cost of test runs and longer-duration resilience, even before grid electricity moves. Operators are getting pressed on both their primary and backup energy lines simultaneously.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="chips" aria-labelledby="chips-heading">
+  <div class="section-header">
+    <span class="section-tag tag-chips" id="chips-heading">Chips &amp; Hardware</span>
+    <span class="story-count">6 stories</span>
+  </div>
+  <article class="lead-story" aria-label="Lead story">
+    <div class="lead-badge">Lead story</div>
+    <div class="lead-hed"><a href="https://www.datacenterknowledge.com/build-design/siemens-nvidia-unveil-100-mw-ai-factory-architecture" target="_blank" rel="noopener">Siemens debuts 100MW AI factory reference design with Nvidia Rubin</a></div>
+    <div class="lead-dek">Siemens unveiled a 100 MW-class reference architecture combining battery storage, electrical systems, cooling, and Nvidia Rubin technology. Factory-tested power blocks are pitched as the cure for engineering risk and slow time-to-revenue at utility-scale AI campuses.</div>
+    <div class="lead-src">Data Center Knowledge</div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-chips"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.tomshardware.com/pc-components/cpus/demand-for-data-center-cpus-has-surged-and-ai-agents-are-responsible-why-the-cpu-to-gpu-ratio-is-more-important-than-ever-for-hyperscalers" target="_blank" rel="noopener">Agentic AI sends data center CPU demand surging</a></div>
+      <div class="story-dek">Agentic AI workloads have shifted hyperscaler buying patterns, with CPU demand growing fast enough to reframe the CPU-to-GPU ratio as a critical design variable. AMD and Intel get a second-act tailwind that the GPU narrative had obscured.</div>
+      <div class="story-src">Tom&#x27;s Hardware</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-chips"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/infrastructure/industry-coalition-warns-ai-data-centers-are-tightening-memory-supply" target="_blank" rel="noopener">Industry coalition: AI data centers are &#x27;fully allocating&#x27; memory fabs</a></div>
+      <div class="story-dek">A coalition of buyers urged policymakers to expand memory production rather than throttle data center growth, warning that fabs are &#x27;fully allocated&#x27; to AI. Non-AI memory buyers face tighter allocations and rising prices.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-chips"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.tomshardware.com/pc-components/dram/nvidia-and-sk-hynix-ink-multi-year-memory-co-development-and-supply-agreement-seeks-to-address-extended-development-cycles" target="_blank" rel="noopener">Nvidia and SK hynix sign multi-year memory co-development deal</a></div>
+      <div class="story-dek">Nvidia and SK hynix signed a multi-year memory co-development and supply agreement aimed at shortening extended development cycles. The deal locks in a primary HBM partner as the broader memory squeeze tightens.</div>
+      <div class="story-src">Tom&#x27;s Hardware</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-chips"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.tomshardware.com/tech-industry/asml-beocmes-europes-most-valuable-company-ever-as-analysts-bet-on-higher-euv-output" target="_blank" rel="noopener">ASML hits $674bn — Europe&#x27;s most valuable company ever</a></div>
+      <div class="story-dek">ASML&#x27;s market cap reached $674 billion this week as analysts bet on higher EUV output. The lithography bottleneck is now the single most valuable equity in Europe — and one of the cleanest read-outs on AI-supply-chain conviction in public markets.</div>
+      <div class="story-src">Tom&#x27;s Hardware</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-chips"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-led-team-claims-it-post-trained-deepseeks-1-6-trillion-parameter-models-on-ascend-910c-chips" target="_blank" rel="noopener">Huawei team post-trains DeepSeek&#x27;s 1.6T model on 1,000 Ascend 910C chips</a></div>
+      <div class="story-dek">A Huawei-led team claims to have post-trained DeepSeek&#x27;s 1.6-trillion-parameter model using 1,000 Ascend 910C chips. The claim, if validated, suggests Chinese domestic silicon can credibly serve frontier-scale post-training workloads.</div>
+      <div class="story-src">Tom&#x27;s Hardware</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="policy" aria-labelledby="policy-heading">
+  <div class="section-header">
+    <span class="section-tag tag-policy" id="policy-heading">Policy &amp; Regulation</span>
+    <span class="story-count">8 stories</span>
+  </div>
+  <article class="lead-story" aria-label="Lead story">
+    <div class="lead-badge">Lead story</div>
+    <div class="lead-hed"><a href="https://www.bisnow.com/charlotte/news/data-center-community-relations/charlotte-approves-150-day-pause-data-center-development-134903" target="_blank" rel="noopener">Charlotte joins moratorium wave with 150-day data center pause</a></div>
+    <div class="lead-dek">Charlotte City Council voted unanimously for a 150-day pause on new data center development to study infrastructure and environmental impacts. The latest community to slam the brakes — the moratorium playbook is going national.</div>
+    <div class="lead-src">Bisnow</div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/build-design/california-city-approves-first-voter-enacted-data-center-ban" target="_blank" rel="noopener">Monterey Park residents enact the US&#x27;s first voter-passed data center ban</a></div>
+      <div class="story-dek">Monterey Park voters overwhelmingly approved Measure NDC, locking in a permanent ban after months of opposition to a proposed 247,000 sq ft facility. The first ballot-measure ban in the country becomes a template for communities that can&#x27;t win zoning fights but can win elections.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.theregister.com/legal/2026/06/05/new-york-advances-one-year-datacenter-permit-moratorium/5251911" target="_blank" rel="noopener">New York legislature advances one-year moratorium on 20MW+ data centers</a></div>
+      <div class="story-dek">NY lawmakers approved a bill imposing labor, energy, environmental, and community-benefit rules on data centers — plus a one-year moratorium on certain permits for facilities drawing 20 MW or more. The bill heads to Gov. Hochul, who has signaled she&#x27;d prefer local control.</div>
+      <div class="story-src">The Register</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.bisnow.com/national/news/data-center-community-relations/data-center-dollars-poised-to-impact-local-elections-where-development-decisions-made-134874" target="_blank" rel="noopener">After $1.1bn in federal lobbying, Big Tech pivots to statehouses</a></div>
+      <div class="story-dek">Public Citizen tallies $1.1 billion in federal lobbying by Big Tech over the past two years; now the political firepower is redirecting to state legislatures and city halls, where zoning, tax breaks, and interconnect approvals are actually decided.</div>
+      <div class="story-src">Bisnow</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/regulations/will-the-eu-s-data-center-efficiency-rules-undermine-its-ai-ambitions" target="_blank" rel="noopener">EU efficiency rules may collide with EU AI ambitions, industry warns</a></div>
+      <div class="story-dek">As Brussels refines competition strategy on chips, AI, and energy grids, data center groups warn that some efficiency proposals could prove counterproductive. The regulatory frame is in flux at exactly the moment €5bn-class campuses are being underwritten.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/cybersecurity/from-data-centers-to-models-white-house-targets-ai-risk-at-the-source" target="_blank" rel="noopener">White House guidance extends federal AI scrutiny to the models themselves</a></div>
+      <div class="story-dek">New White House guidance expands federal scrutiny beyond AI campus power demand to the frontier models running inside them. Upcoming federal action looks set to treat model safety as infrastructure policy, not an industry voluntary standard.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.tomshardware.com/desktops/servers/nashville-zoo-pushes-back-on-1-6-acre-data-center-build-near-animal-habitats-zoo-says-it-planned-to-use-lot-for-education-and-conservation-center" target="_blank" rel="noopener">Nashville Zoo opposes 1.6-acre data center next to animal habitats</a></div>
+      <div class="story-dek">Nashville Zoo is opposing a proposed 1.6-acre data center near its animal habitats, saying it had planned the lot for an education and conservation center. The smallest fight on this week&#x27;s policy list — and a sign of how granular local opposition is getting.</div>
+      <div class="story-src">Tom&#x27;s Hardware</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-policy"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.tomshardware.com/tech-industry/farmer-donates-land-for-a-park-city-sells-it-for-data-center-development-usd10-gift-became-usd10m-for-city-government-with-usd30m-tax-expected-over-next-decade" target="_blank" rel="noopener">A $10 land donation became a $10M data center sale for the host city</a></div>
+      <div class="story-dek">A farmer&#x27;s $10 land gift, originally intended for a public park, was sold by the city for $10 million for data center development — with $30 million more in expected tax revenue over the next decade. Community-trust violation optics are about to get a lot of attention.</div>
+      <div class="story-src">Tom&#x27;s Hardware</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="numbers" aria-labelledby="numbers-heading">
+  <div class="section-header">
+    <span class="section-tag tag-numbers" id="numbers-heading">Numbers of the week</span>
+  </div>
+  <div class="numbers-row" role="list">
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="50.7 billion dollars">$50.7bn</div><div class="num-label">Annualized US data center construction (Census, April)</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="920 million dollars per month">$920M/mo</div><div class="num-label">Google&#x27;s monthly compute commitment to SpaceX</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="3.26 billion dollars">$3.26bn</div><div class="num-label">LG Uplus&#x27;s AI data center investment target</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="1 gigawatt">1 GW</div><div class="num-label">Co-located generation at Google&#x27;s Texas power-first campus</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="500 million dollars">$500M</div><div class="num-label">Trump DPA package for 13 coal plants</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="150 days">150 days</div><div class="num-label">Charlotte&#x27;s new data center moratorium</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="two-thirds">2/3</div><div class="num-label">Share of 809 planned US AI data centers in drought zones</div></div>
+    <div class="num-card" role="listitem"><div class="num-big" aria-label="674 billion dollars">$674bn</div><div class="num-label">ASML&#x27;s market cap (Europe&#x27;s most valuable ever)</div></div>
+  </div>
+</section>
+
+<section class="section" id="people" aria-labelledby="people-heading">
+  <div class="section-header">
+    <span class="section-tag tag-people" id="people-heading">People moves</span>
+    <span class="story-count">1 story</span>
+  </div>
+  <article class="story">
+    <div class="story-bar bar-people"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.bisnow.com/national/news/data-center-capital-markets/digitalbridge-hires-newmark-finance-pro-and-battery-maven-134906" target="_blank" rel="noopener">DigitalBridge hires Newmark exec and battery unicorn founder</a></div>
+      <div class="story-dek">Fresh off its $4bn SoftBank acquisition, DigitalBridge added Brent Mayo from Newmark as MD for data center investment management and Zenobē Energy founder Nicholas Beatty as operating partner for energy transition. The double hire signals the firm&#x27;s next push is power-aware capital deployment.</div>
+      <div class="story-src">Bisnow</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="deep" aria-labelledby="deep-heading">
+  <div class="section-header">
+    <span class="section-tag tag-deep" id="deep-heading">Deep reads this week</span>
+    <span class="story-count">3 stories</span>
+  </div>
+  <article class="story">
+    <div class="story-bar bar-deep"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/operations-and-management/colocation-vs-public-cloud-cost-performance-and-how-to-choose" target="_blank" rel="noopener">Colocation vs public cloud: the trade-off matrix that won&#x27;t die</a></div>
+      <div class="story-dek">Christopher Tozzi&#x27;s 5-minute breakdown weighs scalability, cost, security, and performance — plus when hybrid is the real answer. Useful tear-sheet for CIO conversations about repatriation.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deep"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/uptime/hydrogen-s-hurdles-fuel-cells-rise-in-data-center-power" target="_blank" rel="noopener">Hydrogen engines vs fuel cells in the diesel-replacement race</a></div>
+      <div class="story-dek">The final piece in DCK&#x27;s diesel-alternatives series examines hydrogen engines, fuel cells, and renewable fuels — and argues behind-the-meter fuel cells may scale fastest to meet AI-era demand. Hydrogen engines draw European interest but still hit infrastructure, cost, and permitting walls.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+  <article class="story">
+    <div class="story-bar bar-deep"></div>
+    <div>
+      <div class="story-hed"><a href="https://www.datacenterknowledge.com/cooling/as-ai-scales-can-traditional-cooling-keep-up-" target="_blank" rel="noopener">Why traditional cooling can&#x27;t survive AI rack densities</a></div>
+      <div class="story-dek">Shahar Belkin&#x27;s Industry Perspectives piece argues that higher rack densities, water scarcity, and infrastructure limits are forcing a cooling-strategy reset. Required reading if your facility is still arguing about air vs liquid.</div>
+      <div class="story-src">Data Center Knowledge</div>
+    </div>
+  </article>
+</section>
+
+<footer class="footer" role="contentinfo">
+  <span>Data Center Weekly &middot; Issue 1 &middot; June 9, 2026</span>
+  <span>DCK · Tom&#x27;s Hardware · The Register · Light Reading · Bisnow</span>
+</footer>
+
+</div>
+</body>
+</html>

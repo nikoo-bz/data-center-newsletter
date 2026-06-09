@@ -1,0 +1,10 @@
+# One RSS or Atom URL per line. Lines starting with # are ignored.
+# Replace the examples below with your real feeds.
+
+# Data center publications
+https://www.datacenterdynamics.com/en/rss/
+https://www.datacenterknowledge.com/rss.xml
+https://datacentremagazine.com/rss
+
+# Bisnow data-center tag feed (verify the actual URL on bisnow.com)
+# https://www.bisnow.com/data-center/feed

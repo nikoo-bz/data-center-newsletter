@@ -1,0 +1,20 @@
+# Data center & infrastructure news feeds (verified June 2026)
+# One RSS URL per line. Lines starting with # are ignored.
+
+# --- Core data center coverage ---
+https://www.datacenterknowledge.com/rss.xml
+
+# --- Adjacent / broader coverage that touches data center stories ---
+https://www.tomshardware.com/feeds.xml
+https://api.theregister.com/api/v1/article?orderBy=published&site_id=2&remapper=rss
+https://www.lightreading.com/rss.xml
+https://www.bisnow.com/rss
+
+# --- Not included this round (revisit later) ---
+# Data Center Dynamics (datacenterdynamics.com)  -- 403 to automated UA
+# Data Centre Magazine (datacentremagazine.com)  -- 403 to automated UA
+# Data Center Frontier (datacenterfrontier.com)  -- no public RSS found
+# The Next Platform (nextplatform.com)           -- newsletter-only
+# SemiAnalysis (semianalysis.com)                -- Substack feed 404'd
+# SDxCentral (sdxcentral.com)                    -- 403 to automated UA
+# Uptime Institute Journal                       -- feed works but no recent items

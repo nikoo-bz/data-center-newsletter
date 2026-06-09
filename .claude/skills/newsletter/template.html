@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}} — Issue {{ISSUE_NUMBER}} — {{ISSUE_DATE}}</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f9f9f7;color:#1a1a18;line-height:1.6}
+  .page{max-width:680px;margin:2rem auto;background:#fff;border:1px solid #e0dfd8;border-radius:12px;padding:2.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .masthead{border-top:3px solid #1a1a18;border-bottom:3px solid #1a1a18;padding:1rem 0;margin-bottom:0.25rem}
+  .masthead-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+  .masthead-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,5vw,36px);font-weight:700;line-height:1;color:#1a1a18;letter-spacing:-0.02em}
+  .masthead-meta{text-align:right}
+  .masthead-issue{font-size:11px;color:#6b6b66;letter-spacing:0.08em;text-transform:uppercase}
+  .masthead-date{font-size:13px;color:#6b6b66;margin-top:2px}
+  .meta-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#6b6b66;border-bottom:1px solid #e8e7e0;padding:0.6rem 0 0.75rem;margin-bottom:1.5rem}
+  .toc{background:#f4f3ee;border-radius:10px;padding:0.875rem 1rem;margin-bottom:1.75rem}
+  .toc-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b66;margin-bottom:0.6rem}
+  .toc-list{display:flex;flex-wrap:wrap;gap:6px}
+  .toc-item{font-size:12px;padding:3px 10px;border-radius:20px;border:1px solid #c8c7c0;color:#1a1a18;text-decoration:none;background:#fff}
+  .toc-item:hover{background:#e8e7e0}
+  .lede{border-left:3px solid #1a1a18;padding:0.75rem 1rem;margin-bottom:2rem}
+  .lede-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6b6b66;margin-bottom:0.4rem}
+  .lede-text{font-family:Georgia,'Times New Roman',serif;font-size:15px;color:#1a1a18;line-height:1.65}
+  .section{margin-bottom:2rem;scroll-margin-top:1rem}
+  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;border-top:1px solid #e8e7e0;padding-top:0.75rem}
+  .section-tag{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px;border:1.5px solid transparent}
+  .tag-infra{background:#E1F5EE;color:#085041;border-color:#0F6E56}
+  .tag-deals{background:#E6F1FB;color:#0C447C;border-color:#185FA5}
+  .tag-power{background:#FAEEDA;color:#633806;border-color:#854F0B}
+  .tag-chips{background:#EEEDFE;color:#3C3489;border-color:#534AB7}
+  .tag-policy{background:#FAECE7;color:#712B13;border-color:#993C1D}
+  .tag-people{background:#FBEAF0;color:#72243E;border-color:#993556}
+  .tag-numbers{background:#F1EFE8;color:#444441;border-color:#5F5E5A}
+  .tag-deep{background:#E6F1FB;color:#0C447C;border-color:#185FA5}
+  .story-count{font-size:11px;color:#9b9b96;margin-left:auto}
+  .lead-story{background:#f4f3ee;border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.25rem;border:1px solid #e0dfd8}
+  .lead-badge{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6b6b66;margin-bottom:0.5rem}
+  .lead-hed{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:700;color:#1a1a18;line-height:1.35;margin-bottom:0.5rem}
+  .lead-hed a{color:#1a1a18;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c0bfb8}
+  .lead-hed a:hover{text-decoration-color:#1a1a18}
+  .lead-dek{font-size:13px;color:#4a4a46;line-height:1.65}
+  .lead-src{font-size:11px;color:#9b9b96;margin-top:0.4rem;font-style:italic}
+  .story{display:grid;grid-template-columns:3px 1fr;gap:0 12px;margin-bottom:1.25rem}
+  .story-bar{width:3px;border-radius:2px;margin-top:4px;min-height:16px}
+  .bar-infra{background:#0F6E56}
+  .bar-deals{background:#185FA5}
+  .bar-power{background:#854F0B}
+  .bar-chips{background:#534AB7}
+  .bar-policy{background:#993C1D}
+  .bar-people{background:#993556}
+  .bar-deep{background:#185FA5}
+  .story-hed{font-size:14px;font-weight:600;color:#1a1a18;line-height:1.4;margin-bottom:0.3rem}
+  .story-hed a{color:#1a1a18;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c0bfb8}
+  .story-hed a:hover{text-decoration-color:#1a1a18}
+  .story-dek{font-size:13px;color:#4a4a46;line-height:1.65}
+  .story-src{font-size:11px;color:#9b9b96;margin-top:0.25rem;font-style:italic}
+  .numbers-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+  .num-card{background:#f4f3ee;border-radius:8px;padding:0.75rem;border:1px solid #e0dfd8}
+  .num-big{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;color:#1a1a18;line-height:1}
+  .num-label{font-size:11px;color:#4a4a46;margin-top:0.35rem;line-height:1.4}
+  .deep-divider{background:#f4f3ee;border-radius:8px;padding:0.6rem 1rem;margin:1.5rem 0;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6b6b66}
+  .footer{font-size:11px;color:#9b9b96;padding-top:1rem;border-top:1px solid #e8e7e0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:1rem}
+  @media(max-width:600px){.page{margin:0;border-radius:0;padding:1.25rem}.numbers-row{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="page" role="main">
+<h2 class="sr-only">{{TITLE}} newsletter, Issue {{ISSUE_NUMBER}}, {{ISSUE_DATE}}</h2>
+
+<div class="masthead">
+  <div class="masthead-top">
+    <div class="masthead-title">{{TITLE}}</div>
+    <div class="masthead-meta">
+      <div class="masthead-issue">Issue No. {{ISSUE_NUMBER}}</div>
+      <div class="masthead-date">{{ISSUE_DATE}}</div>
+    </div>
+  </div>
+</div>
+
+<div class="meta-bar">
+  <span>&#128337; {{READ_MINUTES}} min read &middot; {{SECTION_COUNT}} sections &middot; {{STORY_COUNT}} stories</span>
+  <span style="font-style:italic">Sources: {{SOURCES_META}}</span>
+</div>
+
+<nav aria-label="Jump to section">
+  <div class="toc">
+    <div class="toc-label">In this issue</div>
+    <div class="toc-list">
+{{TOC}}
+    </div>
+  </div>
+</nav>
+
+<div class="lede" role="note" aria-label="Editor's note">
+  <div class="lede-label">This week</div>
+  <div class="lede-text">{{LEDE}}</div>
+</div>
+
+{{SECTIONS}}
+
+<footer class="footer" role="contentinfo">
+  <span>{{TITLE}} &middot; Issue {{ISSUE_NUMBER}} &middot; {{ISSUE_DATE}}</span>
+  <span>{{SOURCES_FOOTER}}</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "title": "Data Center Weekly",
+  "issue_number": 1,
+  "date": "auto",
+  "lede": "auto",
+  "sources_label": "DCK · Tom's Hardware · The Register · Light Reading · Bisnow",
+  "sources_footer": "DCK · Tom's Hardware · The Register · Light Reading · Bisnow",
+  "feeds_file": "~/.claude/skills/newsletter/feeds.txt",
+  "days_window": 7,
+  "output_path": "~/Downloads/data_center_weekly_latest.html",
+  "max_stories_per_section": 8,
+  "sections": [
+    {"id": "infra",   "label": "Infrastructure & Capacity", "palette": "infra",   "kind": "stories"},
+    {"id": "deals",   "label": "Deals & Funding",           "palette": "deals",   "kind": "stories"},
+    {"id": "power",   "label": "Power & Energy",            "palette": "power",   "kind": "stories"},
+    {"id": "chips",   "label": "Chips & Hardware",          "palette": "chips",   "kind": "stories"},
+    {"id": "policy",  "label": "Policy & Regulation",       "palette": "policy",  "kind": "stories"},
+    {"id": "numbers", "label": "Numbers of the week",       "palette": "numbers", "kind": "numbers"},
+    {"id": "people",  "label": "People moves",              "palette": "people",  "kind": "stories"},
+    {"id": "deep",    "label": "Deep reads this week",      "palette": "deep",    "kind": "stories"}
+  ]
+}
